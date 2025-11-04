@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Importância do Dinheiro — Teste Interativo (8 Perguntas)</title>
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; max-width: 820px; margin: 20px auto; padding: 0 16px; }
+  header { text-align: center; }
+  h1 { margin-bottom: 0; }
+  .tagline { margin-top: 6px; font-size: 0.95rem; color: #444; }
+  .card { border-radius: 14px; padding: 18px; margin: 16px 0; box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+  .q { font-weight: bold; margin-bottom: 8px; }
+  .options label { display: block; padding: 8px 10px; border-radius: 10px; border: 1px solid #ddd; margin: 8px 0; cursor: pointer; }
+  .options input { margin-right: 8px; }
+  button { padding: 12px 18px; border-radius: 12px; border: none; cursor: pointer; font-weight: bold; }
+  .primary { background: #1e88e5; color: white; }
+  .muted { background: #eceff1; }
+  #resultado { font-size: 1.05rem; }
+  .score { font-size: 1.3rem; font-weight: bold; }
+  .pill { display: inline-block; padding: 6px 12px; border-radius: 999px; color: white; font-weight: bold; }
+  .c1 { background: #2e7d32; } /* Controlado */
+  .c2 { background: #1565c0; } /* Económico */
+  .c3 { background: #f9a825; } /* Gastador */
+  .c4 { background: #e53935; } /* Descontrolado */
+  footer { margin-top: 24px; font-size: 0.9rem; color: #555; text-align: center; }
+  details summary { cursor: pointer; font-weight: bold; margin-top: 8px; }
+  .def { margin-top: 8px; line-height: 1.5; }
+  .range { font-weight: bold; color: #333; }
+</style>
+</head>
+<body>
+<header>
+  <h1>A Importância do Dinheiro</h1>
+  <div class="tagline">Teste Interativo (8 perguntas) — Descobre o teu perfil 💡⚖️💸</div>
+</header>
+
+<!-- Q1..Q8 -->
+<div class="card">
+  <div class="q">1) Acho que é importante ter um mealheiro para despesas inesperadas.</div>
+  <div class="options">
+    <label><input type="radio" name="q1" value="1"> Sim</label>
+    <label><input type="radio" name="q1" value="2"> Pouco importante</label>
+    <label><input type="radio" name="q1" value="3"> Não</label>
+  </div>
+</div>
+
+<div class="card">
+  <div class="q">2) Eu não sei para onde vai o meu dinheiro.</div>
+  <div class="options">
+    <label><input type="radio" name="q2" value="3"> Sim, é certo</label>
+    <label><input type="radio" name="q2" value="2"> Às vezes não sei</label>
+    <label><input type="radio" name="q2" value="1"> Não, sei muito bem</label>
+  </div>
+</div>
+
+<div class="card">
+  <div class="q">3) Quando vou passear ao Centro Comercial compro coisas sem pensar se realmente preciso delas.</div>
+  <div class="options">
+    <label><input type="radio" name="q3" value="3"> Sim, muito frequentemente</label>
+    <label><input type="radio" name="q3" value="2"> De vez em quando</label>
+    <label><input type="radio" name="q3" value="1"> Não, nunca</label>
+  </div>
+</div>
+
+<div class="card">
+  <div class="q">4) Quando preciso de comprar algo costumo pesquisar quais as lojas que oferecem o melhor preço.</div>
+  <div class="options">
+    <label><input type="radio" name="q4" value="1"> Sim</label>
+    <label><input type="radio" name="q4" value="2"> Às vezes</label>
+    <label><input type="radio" name="q4" value="3"> Não</label>
+  </div>
+</div>
+
+<div class="card">
+  <div class="q">5) Se os meus amigos decidem jantar num restaurante conhecido e muito falado vou com eles como é lógico!</div>
+  <div class="options">
+    <label><input type="radio" name="q5" value="3"> Sim</label>
+    <label><input type="radio" name="q5" value="2"> Às vezes</label>
+    <label><input type="radio" name="q5" value="1"> Não</label>
+  </div>
+</div>
+
+<div class="card">
+  <div class="q">6) Já comprei coisas que nunca usei só porque estavam em promoção.</div>
+  <div class="options">
+    <label><input type="radio" name="q6" value="3"> Sim</label>
+    <label><input type="radio" name="q6" value="2"> Às vezes</label>
+    <label><input type="radio" name="q6" value="1"> Não</label>
+  </div>
+</div>
+
+<div class="card">
+  <div class="q">7) Você guarda dinheiro para realizar sonhos?!</div>
+  <div class="options">
+    <label><input type="radio" name="q7" value="1"> Sim</label>
+    <label><input type="radio" name="q7" value="2"> Às vezes</label>
+    <label><input type="radio" name="q7" value="3"> Não</label>
+  </div>
+</div>
+
+<div class="card">
+  <div class="q">8) Quando o seu colega aparece com um telemóvel novo e caro você pensa “Que máximo, tenho que ter um destes!”</div>
+  <div class="options">
+    <label><input type="radio" name="q8" value="3"> Sim</label>
+    <label><input type="radio" name="q8" value="2"> Às vezes</label>
+    <label><input type="radio" name="q8" value="1"> Não</label>
+  </div>
+</div>
+
+<div class="card" id="resultado" style="display:none"></div>
+
+<div class="card" style="text-align:center">
+  <button class="primary" onclick="calcular()">Ver resultado</button>
+  <button class="muted" onclick="limpar()">Limpar respostas</button>
+</div>
+
+<div class="card">
+  <strong>Perfis e intervalos:</strong><br>
+  <span class="pill c1">Controlado <span class="range">8–10</span></span>
+  <span class="pill c2">Económico <span class="range">11–15</span></span>
+  <span class="pill c3">Gastador <span class="range">16–20</span></span>
+  <span class="pill c4">Descontrolado <span class="range">21–24</span></span>
+</div>
+
+<footer>Versão PT-PT • Funciona offline.</footer>
+
+<script>
+function definicao(perfil){
+  if (perfil==='Controlado') {
+    return `<div class="def">
+      Poupam ao máximo hoje para terem conforto e segurança no futuro. Adiam recompensas e têm uma grande disciplina orçamental; nunca gastam mais do que têm.
+      Quando levado ao extremo, implica uma menor qualidade de vida.<br><br>
+      <strong>Pontos fortes:</strong> Disciplina e capacidade de economizar.<br>
+      <strong>Pontos fracos:</strong> Conformismo com um padrão de vida simples e restrições a novas experiências.
+    </div>`;
+  }
+  if (perfil==='Económico') {
+    return `<div class="def">
+      São rigorosos no controlo dos gastos. Elaboram orçamentos, listas de compras e realizam contas e projeções constantemente.
+      Percebem de investimentos, juros e inflação e são procurados para dar conselhos.<br><br>
+      <strong>Pontos fortes:</strong> Facilidade em planear e executar, capacidade de investir melhor o dinheiro.<br>
+      <strong>Pontos fracos:</strong> Levado ao extremo, a obsessão com a vida financeira pode tornar-se cansativa.
+    </div>`;
+  }
+  if (perfil==='Gastador') {
+    return `<div class="def">
+      Pensam que a vida são dois dias e querem aproveitá-la ao máximo. Gastam todo o rendimento disponível e é comum o salário não chegar até ao fim do mês.
+      Têm uma vasta rede de amigos e abertura a novidades.<br><br>
+      <strong>Pontos fortes:</strong> Hábitos pouco rotineiros e abertura a novas tendências.<br>
+      <strong>Pontos fracos:</strong> Dependência da estabilidade no emprego, aversão a orçamentos e contas; a poupança, quando existe, é para objetivos de curto prazo.
+    </div>`;
+  }
+  return `<div class="def">
+    Não sabem quanto dinheiro entra nem sai da conta. Têm uma vaga noção de poupança mas não sabem por onde começar; apesar de cortarem gastos, parece nunca ser suficiente.
+    Dificuldade em manter registos e a cada mês o dinheiro dura menos.<br><br>
+    <strong>Pontos fortes:</strong> Potencial de crescimento; com orientação, conseguem controlar os gastos.<br>
+    <strong>Pontos fracos:</strong> Indisciplina, propensão a conflitos, pagamento desnecessário de juros e desorientação.
+  </div>`;
+}
+
+function calcular() {
+  const qs = ['q1','q2','q3','q4','q5','q6','q7','q8'];
+  let total = 0;
+  for (const q of qs) {
+    const sel = document.querySelector('input[name=\"'+q+'\"]:checked');
+    if (!sel) {
+      alert('Responde a todas as perguntas antes de ver o resultado.');
+      return;
+    }
+    total += parseInt(sel.value);
+  }
+  let perfil = '', classe = '', intervalo = '';
+  if (total <= 10) { perfil='Controlado'; classe='c1'; intervalo='8–10'; }
+  else if (total <= 15) { perfil='Económico'; classe='c2'; intervalo='11–15'; }
+  else if (total <= 20) { perfil='Gastador'; classe='c3'; intervalo='16–20'; }
+  else { perfil='Descontrolado'; classe='c4'; intervalo='21–24'; }
+  const box = document.getElementById('resultado');
+  box.style.display = 'block';
+  box.innerHTML = `
+    <div class="score">Pontuação: ${total} <span class="pill ${classe}" style="margin-left:8px">${perfil} (${intervalo})</span></div>
+    <details open>
+      <summary>Ver definição do perfil</summary>
+      ${definicao(perfil)}
+    </details>
+    <div style="margin-top:10px">
+      <button class="muted" onclick="window.print()">Imprimir/Guardar em PDF</button>
+    </div>
+  `;
+  window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+}
+function limpar(){
+  document.querySelectorAll('input[type=\"radio\"]').forEach(r => r.checked = false);
+  const box = document.getElementById('resultado');
+  box.style.display = 'none';
+  box.innerHTML = '';
+}
+</script>
+</body>
+</html>
